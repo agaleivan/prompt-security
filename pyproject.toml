@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agale-local-check"
+version = "0.1.0"
+description = "Local Cursor plugin that checks text, tool results, and files for prompt injection and secret-shaped strings."
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [
+    {name = "Honeycomb Labs LLC, dba Agale", email = "contact@agale.ai"}
+]
+requires-python = ">=3.12"
+keywords = ["mcp", "prompt-injection", "secrets", "cursor-plugin"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "mcp>=1.9",
+]
+
+[project.scripts]
+agale-local-check = "local_check.mcp_server:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["local_check*"]
+
+[tool.setuptools.package-data]
+local_check = ["py.typed"]
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+known_first_party = ["local_check"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--cov=local_check",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80",
+]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["local_check"]
+omit = ["*/tests/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

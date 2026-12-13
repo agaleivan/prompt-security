@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "check": {
+      "command": "uv",
+      "args": ["run", "--project", "${CURSOR_PLUGIN_ROOT}", "agale-local-check"]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "prompt-security",
+  "displayName": "Prompt Security",
+  "version": "0.1.1",
+  "description": "Local checks for prompt injection and secret-shaped strings in text, tool results, and files.",
+  "author": {
+    "name": "Honeycomb Labs LLC, dba Agale",
+    "email": "contact@agale.ai"
+  },
+  "license": "MIT",
+  "keywords": ["security", "prompt-injection", "secrets", "mcp"],
+  "logo": "assets/logo-2.png",
+  "skills": "skills"
+}
